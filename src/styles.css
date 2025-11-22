@@ -1,0 +1,287 @@
+:root {
+  --bg-gradient: linear-gradient(to bottom, #020024 0%, #090979 35%, #00d4ff 100%);
+  --glass-bg: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  --text-color: #ffffff;
+  --btn-bg: rgba(255, 255, 255, 0.1);
+  --btn-hover: rgba(255, 255, 255, 0.2);
+  --btn-active: rgba(255, 255, 255, 0.3);
+  --operator-color: #4facfe;
+  --action-color: #00f2fe;
+  --equals-bg: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  background: var(--bg-gradient);
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Falling Stars */
+.stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  top: -10%;
+  width: 2px;
+  height: 2px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #fff, 0 0 20px #fff;
+  animation: fall linear infinite;
+}
+
+/* Generate random positions and delays for stars using nth-child */
+.star:nth-child(1) {
+  left: 10%;
+  animation-duration: 3s;
+  animation-delay: 0s;
+}
+
+.star:nth-child(2) {
+  left: 20%;
+  animation-duration: 4s;
+  animation-delay: 1s;
+}
+
+.star:nth-child(3) {
+  left: 30%;
+  animation-duration: 2.5s;
+  animation-delay: 2s;
+}
+
+.star:nth-child(4) {
+  left: 40%;
+  animation-duration: 3.5s;
+  animation-delay: 0.5s;
+}
+
+.star:nth-child(5) {
+  left: 50%;
+  animation-duration: 5s;
+  animation-delay: 1.5s;
+}
+
+.star:nth-child(6) {
+  left: 60%;
+  animation-duration: 3s;
+  animation-delay: 2.5s;
+}
+
+.star:nth-child(7) {
+  left: 70%;
+  animation-duration: 4.5s;
+  animation-delay: 0.8s;
+}
+
+.star:nth-child(8) {
+  left: 80%;
+  animation-duration: 2.8s;
+  animation-delay: 1.2s;
+}
+
+.star:nth-child(9) {
+  left: 90%;
+  animation-duration: 3.8s;
+  animation-delay: 0.2s;
+}
+
+.star:nth-child(10) {
+  left: 15%;
+  animation-duration: 4.2s;
+  animation-delay: 3s;
+}
+
+.star:nth-child(11) {
+  left: 25%;
+  animation-duration: 3.2s;
+  animation-delay: 1.8s;
+}
+
+.star:nth-child(12) {
+  left: 35%;
+  animation-duration: 4.8s;
+  animation-delay: 0.6s;
+}
+
+.star:nth-child(13) {
+  left: 45%;
+  animation-duration: 2.6s;
+  animation-delay: 2.2s;
+}
+
+.star:nth-child(14) {
+  left: 55%;
+  animation-duration: 3.6s;
+  animation-delay: 1.4s;
+}
+
+.star:nth-child(15) {
+  left: 65%;
+  animation-duration: 4.4s;
+  animation-delay: 2.8s;
+}
+
+.star:nth-child(16) {
+  left: 75%;
+  animation-duration: 2.9s;
+  animation-delay: 0.4s;
+}
+
+.star:nth-child(17) {
+  left: 85%;
+  animation-duration: 3.9s;
+  animation-delay: 1.6s;
+}
+
+.star:nth-child(18) {
+  left: 95%;
+  animation-duration: 4.6s;
+  animation-delay: 2.4s;
+}
+
+.star:nth-child(19) {
+  left: 5%;
+  animation-duration: 3.4s;
+  animation-delay: 0.9s;
+}
+
+.star:nth-child(20) {
+  left: 50%;
+  animation-duration: 2.7s;
+  animation-delay: 1.9s;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-10vh) translateX(0);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(110vh) translateX(20px);
+    opacity: 0;
+  }
+}
+
+.app .calculator {
+  width: 340px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 24px;
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  z-index: 1;
+}
+
+.display {
+  height: 80px;
+  background: rgba(0, 0, 0, 0.3);
+  color: var(--text-color);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 20px;
+  font-size: 36px;
+  font-weight: 300;
+  letter-spacing: 1px;
+  overflow: hidden;
+  word-break: break-all;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.pad {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pad .row {
+  display: flex;
+  gap: 12px;
+}
+
+.btn {
+  flex: 1;
+  height: 60px;
+  border-radius: 16px;
+  border: 1px solid var(--glass-border);
+  background: var(--btn-bg);
+  color: var(--text-color);
+  font-size: 20px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(4px);
+}
+
+.btn:hover {
+  background: var(--btn-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.btn:active {
+  background: var(--btn-active);
+  transform: translateY(0);
+}
+
+.btn.equals {
+  background: var(--equals-bg);
+  border: none;
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.btn.wide {
+  flex: 2;
+}
+
+/* Style operators specifically if possible, or just rely on general glass look */
+.btn.operator {
+  color: var(--operator-color);
+  font-weight: 600;
+  background: rgba(79, 172, 254, 0.1);
+}
+
+.btn.action {
+  color: var(--action-color);
+  font-weight: 600;
+  background: rgba(0, 242, 254, 0.1);
+}
+
+.btn.operator:hover {
+  background: rgba(79, 172, 254, 0.2);
+  box-shadow: 0 0 15px var(--operator-color);
+}
+
+.btn.action:hover {
+  background: rgba(0, 242, 254, 0.2);
+  box-shadow: 0 0 15px var(--action-color);
+}
